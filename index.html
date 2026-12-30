@@ -63,7 +63,7 @@ input.f[aria-invalid=true],textarea[aria-invalid=true]{border:2px solid #ff6b60}
 .sizes label{transition:background .25s,box-shadow .25s,color .25s}
 .sizes label:has(:checked){background:linear-gradient(160deg,#f6e2a6,#c9a45c);color:#0f0c08;box-shadow:0 0 22px #e8cd8baa,0 0 44px #c9a45c66}
 .sizes label:has(:checked) b{color:#0f0c08}
-</style><style>.top{background:linear-gradient(160deg,#2b2210,#100d08 65%) padding-box,linear-gradient(90deg,#8a6a2a,#fff0bd,#8a6a2a,#fff0bd,#8a6a2a) border-box;background-size:auto,200% 100%;animation:flow 3s linear infinite}@keyframes flow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}@media(prefers-reduced-motion:reduce){.top{animation:none}}</style><style>html{scroll-behavior:smooth}h2{text-align:center}h2::after{content:"";display:block;width:64px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#e8cd8b,transparent)}input,select,textarea{border-radius:10px}input:focus,select:focus,textarea:focus{outline:none;border-color:#e8cd8b;box-shadow:0 0 0 3px #e8cd8b33}details{border-radius:10px}.sizes label{cursor:pointer;transition:transform .2s,background .25s,box-shadow .25s,color .25s}.sizes label:hover{transform:translateY(-3px)}:focus-visible{outline:2px solid #f6e2a6;outline-offset:2px}</style></head><body><div class="top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="54" height="54" style="vertical-align:middle;margin-right:12px;filter:drop-shadow(0 0 8px #e8cd8b66)" role="img" aria-label="RD logo"><circle cx="100" cy="100" r="96" fill="#17130d"/>
+</style><style>.top{background:linear-gradient(160deg,#2b2210,#100d08 65%) padding-box,linear-gradient(90deg,#8a6a2a,#fff0bd,#8a6a2a,#fff0bd,#8a6a2a) border-box;background-size:auto,200% 100%;animation:flow 3s linear infinite}@keyframes flow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}@media(prefers-reduced-motion:reduce){.top{animation:none}}</style><style>html{scroll-behavior:smooth}h2{text-align:center}h2::after{content:"";display:block;width:64px;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#e8cd8b,transparent)}input,select,textarea{border-radius:10px}input:focus,select:focus,textarea:focus{outline:none;border-color:#e8cd8b;box-shadow:0 0 0 3px #e8cd8b33}details{border-radius:10px}.sizes label{cursor:pointer;transition:transform .2s,background .25s,box-shadow .25s,color .25s}.sizes label:hover{transform:translateY(-3px)}:focus-visible{outline:2px solid #f6e2a6;outline-offset:2px}</style></head><body><div class="top"><span class="ring" aria-hidden="true"></span><span class="glint" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="54" height="54" style="vertical-align:middle;margin-right:12px;filter:drop-shadow(0 0 8px #e8cd8b66)" role="img" aria-label="RD logo"><circle cx="100" cy="100" r="96" fill="#17130d"/>
 <circle cx="100" cy="100" r="90" fill="none" stroke="#c9a45c" stroke-width="3"/>
 <circle cx="100" cy="100" r="82" fill="none" stroke="#c9a45c" stroke-width="1"/>
 <path d="M100 28C106 38 111 43 111 49a11 11 0 0 1-22 0c0-6 5-11 11-21z" fill="#e8cd8b"/>
@@ -269,8 +269,21 @@ m.addEventListener('click',()=>set(!t.classList.contains('open')));
 document.addEventListener('click',e=>{if(!t.contains(e.target)||e.target.closest('nav a'))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&t.classList.contains('open')){set(false);m.focus()}})})();
 </script>
-<style>/* Lagatar chalne wali animations har screen par band, taake page halka rahe */
-.top,.rd,.buy::after{animation:none!important}.buy::after{display:none}.rd{filter:none}
+<style>/* Chamak: sirf transform aur opacity chalte hain, is liye page halka rehta hai */
+.top,.rd,.buy::after{animation:none}.rd{filter:none;position:relative}
 .sizes label:has(:checked){box-shadow:0 0 18px #e8cd8b80}
-main>h2,main>.pay,main>details,main>#location{contain:layout style}</style>
+main>h2,main>.pay,main>details,main>#location{contain:layout style}
+.ring,.glint{position:absolute;pointer-events:none;overflow:hidden;border-radius:inherit}
+.ring{inset:-2px;padding:2px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.glint{inset:0}
+.ring::before,.glint::before{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;transform:translateX(-110%);animation:shine 4s ease-in-out infinite;will-change:transform}
+.ring::before{background:linear-gradient(90deg,transparent,#fffbe6 50%,transparent)}
+.glint::before{background:linear-gradient(100deg,transparent,#ffe9a838 50%,transparent)}
+@keyframes shine{0%{transform:translateX(-110%)}65%,100%{transform:translateX(340%)}}
+.rd::after{content:"Raza Dairy";position:absolute;inset:0;color:transparent;text-shadow:0 0 14px #f6e2a6cc,0 0 30px #c9a45c99;animation:glow 2.4s ease-in-out infinite;will-change:opacity}
+@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+.buy::after{display:block;left:0;width:70px;transform:translateX(-90px);animation:sweep 3.5s ease-in-out infinite!important;will-change:transform}
+@keyframes sweep{60%,100%{transform:translateX(420px)}}
+@media(prefers-reduced-motion:reduce){.ring::before,.glint::before,.rd::after,.buy::after{animation:none!important}}
+</style>
 </body></html>
