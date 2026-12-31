@@ -143,6 +143,27 @@ v.addEventListener('playing',function(){if(mode!=='video')return;clearTimeout(ti
 <p>Begum Kot, Jaranwala Road, Lahore</p>
 <a href="https://www.google.com/maps/search/?api=1&query=31.612764,74.263855" target="_blank" rel="noopener">Open in Google Maps</a>
 </section>
+<section id="share"><h2>Link share karein</h2><p>Yeh link copy kar ke apne doston aur ghar walon ko bhejein.</p>
+<div class="shr"><input id="slink" readonly value="https://abdullahdeveloper-cyber.github.io/raza-dairy/" aria-label="Website ka link"><button type="button" id="copy">Link copy karein</button></div>
+<p id="cmsg" role="status"></p></section>
+<style>
+#share{max-width:640px;margin:72px auto 0;padding:28px 22px;border:1px solid #c9a45c3d;border-radius:24px;background:#17130d;text-align:center;scroll-margin-top:130px}
+#share h2{margin:0 0 14px}
+#share p{margin:0 0 16px;color:#bdb29d}
+#share #cmsg{min-height:1.75em;margin:12px 0 0;color:#e8cd8b;font-weight:600}
+.shr{display:flex;flex-wrap:wrap;gap:10px}
+.shr input{flex:1 1 240px;min-width:0;min-height:54px;padding:10px 18px;border:1px solid #c9a45c3d;border-radius:999px;background:#0f0c08;color:#f4ecdc;font:400 16px Mukta,sans-serif;text-overflow:ellipsis}
+.shr button{flex:1 0 170px;min-height:54px;padding:10px 22px;border:1px solid #fff0bd;border-radius:999px;background:linear-gradient(160deg,#fbeab6,#d9b765 60%,#c9a45c);color:#17120a;font:600 1.05rem Mukta,sans-serif;cursor:pointer}
+.shr button:active{transform:scale(.97)}
+</style>
+<script>
+// Link copy karne ka button
+(()=>{const i=document.getElementById('slink'),b=document.getElementById('copy'),m=document.getElementById('cmsg');let t;
+const old=()=>{i.focus();i.select();i.setSelectionRange(0,i.value.length);try{return document.execCommand('copy')}catch(e){return false}};
+const say=ok=>{m.textContent=ok?'Link copy ho gaya. Ab WhatsApp par paste kar ke bhej dein.':'Link ko daba kar rakhein aur Copy chunein.';b.textContent=ok?'✓ Copy ho gaya':'Link copy karein';clearTimeout(t);t=setTimeout(()=>{b.textContent='Link copy karein';m.textContent=''},5000)};
+i.addEventListener('focus',()=>i.select());
+b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(e){ok=old()}say(ok)})})();
+</script>
 </main>
 <footer><div class="brand">Raza Dairy Lahore</div><p>Begum Kot, Jaranwala Road, Lahore</p><a href="https://www.google.com/maps/search/?api=1&query=31.612764,74.263855" target="_blank" rel="noopener">Google Maps par dekhein</a><p>Website link:<br><a id="self" href="./" style="overflow-wrap:anywhere">Raza Dairy</a><script>(function(){var a=document.getElementById("self"),u=location.origin+location.pathname;a.href=u;a.textContent=u})()</script></p></footer>
 <script>
